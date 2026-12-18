@@ -1,0 +1,6 @@
+{
+  "name": "CineRage — Nocturnal Seat Booking",
+  "description": "Nocturnal arthouse cinema seat booking experience with interactive auditorium map, showtime selection, witty manager confirmation dialogs, and serrated digital tickets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

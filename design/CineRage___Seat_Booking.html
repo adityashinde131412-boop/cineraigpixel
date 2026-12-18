@@ -1,0 +1,919 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineRage — Nocturnal Seat Booking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c86b6dea72c4f957===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB3B6',
+        'on-primary': '#68001A',
+        'primary-container': '#E11D48',
+        'on-primary-container': '#FFFAF9',
+        'secondary': '#D3BBFF',
+        'on-secondary': '#3F0689',
+        'secondary-container': '#592DA2',
+        'on-secondary-container': '#F3EBFF',
+        'tertiary': '#74D8BD',
+        'on-tertiary': '#00382D',
+        'tertiary-container': '#00836C',
+        'on-tertiary-container': '#EEFFF7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1A24',
+        'background': '#14121B',
+        'on-background': '#E6E0EE',
+        'surface': '#14121B',
+        'surface-dim': '#0F0D16',
+        'surface-bright': '#3B3842',
+        'surface-container-lowest': '#0F0D16',
+        'surface-container-low': '#1C1A24',
+        'surface-container': '#211E28',
+        'surface-container-high': '#2B2933',
+        'surface-container-highest': '#36333E',
+        'on-surface': '#E6E0EE',
+        'surface-variant': '#322238',
+        'on-surface-variant': '#D3C8E0',
+        'outline': '#9B91AA',
+        'outline-variant': '#4B3E5E',
+        'inverse-surface': '#E6E0EE',
+        'inverse-on-surface': '#1C1A24',
+        'inverse-primary': '#BE0037',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-italic': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-italic-mobile': ['30px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .ticket-serrated {
+      mask-image: radial-gradient(circle at 0 50%, transparent 8px, black 9px), radial-gradient(circle at 100% 50%, transparent 8px, black 9px);
+      mask-composite: intersect;
+      -webkit-mask-image: radial-gradient(circle at 0 50%, transparent 8px, black 9px), radial-gradient(circle at 100% 50%, transparent 8px, black 9px);
+      -webkit-mask-composite: source-in;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- 1. Header with CineRage Logo (Ticket-Badge Anchored Event Header) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm group rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-primary-container text-on-primary-container shadow-[0_0_18px_rgba(225,29,72,0.55)]">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">theaters</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-surface leading-none tracking-tight" data-design-text-token="headline-md">
+              Cine<span class="font-display italic text-primary font-normal">Rage</span>
+            </span>
+            <span class="font-label text-label-sm uppercase text-outline tracking-wider" data-design-text-token="label-sm">
+              Midnight Arthouse &amp; Regret
+            </span>
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary navigation">
+          <a href="#now-showing" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-lg">Now Showing</a>
+          <a href="#seat-map" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-lg">Seat Grid</a>
+          <a href="#booking-summary" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-lg">Checkout</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+            <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">location_on</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Hall 04 • IMAX</span>
+          </div>
+          <a href="#booking-summary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-secondary-container text-on-secondary-container border border-outline-variant font-label text-label-lg whitespace-nowrap shrink-0 hover:brightness-110 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">confirmation_number</span>
+            <span id="header-seat-count" class="tabular-nums whitespace-nowrap" data-design-text-token="label-lg">0 Seats</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- 2. Movie Cards Strip (Posters, Titles, Duration) -->
+      <section id="now-showing" aria-labelledby="now-showing-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h1 id="now-showing-heading" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Select Your <span class="font-display italic text-display-italic-mobile md:text-display-italic text-primary font-normal" data-design-text-token="display-italic">Questionable</span> Feature
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Four pretentious screenings. Zero refunds.
+          </p>
+        </div>
+
+        <div id="movie-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Movie cards rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Main 2-Column Booking Stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Movie Details + Showtimes + Screen + Seat Grid -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- 3. Movie Details Section & 4. Showtime Selection Buttons -->
+          <section id="movie-details" aria-labelledby="selected-movie-title" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row gap-gutter-lg items-start">
+              <div class="w-28 sm:w-32 shrink-0 aspect-[2/3] rounded-sm overflow-hidden border border-outline-variant bg-surface-container-lowest relative">
+                <img id="detail-poster" src="https://lh3.googleusercontent.com/aida/ALJJyrD5GM0XQxHpRFwtNZvUeFbpQjRQSIPvi9PvLpytaovIV27_7vo-Ckzu2chgrsBsCpOynx8qh_fCWlRH9XMhNiWo9Ts5SVlVZ-BHESsIfgEg8FDxjvybxws1aenOiAD8AZO8gvDebWliXspdwI8CeI5aqt6yvTfquRsikdr_-bCeSbN-IJ8YEU1ZTxM3DiJHy-_SRASP7ieCHvm6k-rwoQKsLKasSZzWE7kMh_tM0LZEJ8wAB0ov1g8t4eCxKvhh" alt="Velvet Alibi poster" class="w-full h-full object-cover" data-stitch-original-src="565f5cf5c98e8585===../../images/poster_velvet_alibi.jpg">
+                <span id="detail-rating" class="absolute top-gutter-xs left-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-surface-container-lowest/90 border border-outline-variant font-label text-label-sm text-primary" data-design-text-token="label-sm">R-18</span>
+              </div>
+
+              <div class="flex-1 flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span id="detail-genre" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container/60 text-on-secondary-container border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Neo-Noir Thriller</span>
+                  <span id="detail-duration" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2h 14m</span>
+                  <span id="detail-format" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">4K Laser • Dolby Atmos</span>
+                </div>
+
+                <h2 id="selected-movie-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                  Velvet Alibi
+                </h2>
+
+                <p id="detail-synopsis" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+                  A chain-smoking detective spends 134 minutes staring at rain-slicked pavement while whispering metaphors nobody asked for.
+                </p>
+
+                <p id="detail-snark" class="font-body text-body-sm text-primary italic" data-design-text-token="body-sm">
+                  Critic note: &#34;45 minutes of pure silence. Ideal for people who forgot to charge their phone.&#34;
+                </p>
+              </div>
+            </div>
+
+            <!-- Showtime Selection -->
+            <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-outline tracking-wider" data-design-text-token="label-sm">Select Showtime</span>
+                <span id="showtime-hall-label" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tonight • Auditorium 4</span>
+              </div>
+              <div id="showtime-list" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Showtimes">
+                <!-- Showtime chips rendered by JS -->
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Cinema Screen Indicator & 6/7. Interactive Seat Grid (Rows A to E) -->
+          <section id="seat-map" aria-labelledby="seat-map-heading" class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 id="seat-map-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Auditorium Seat Map
+              </h2>
+              <!-- Seat Legend -->
+              <div class="flex flex-wrap items-center gap-gutter-md" aria-label="Seat status legend">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-4 h-4 rounded-xs bg-tertiary-container/40 border border-tertiary inline-block" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm text-tertiary" data-design-text-token="label-sm">Available</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-4 h-4 rounded-xs bg-secondary-container border border-secondary shadow-[0_0_10px_rgba(211,187,255,0.6)] inline-block" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Selected</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-4 h-4 rounded-xs bg-surface-container-highest border border-outline-variant/60 opacity-60 inline-flex items-center justify-center text-outline" aria-hidden="true">
+                    <span class="material-symbols-outlined text-label-sm">close</span>
+                  </span>
+                  <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Booked</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Curved Cinema Screen Indicator -->
+            <div class="flex flex-col items-center gap-gutter-xs pt-gutter-sm pb-gutter-md">
+              <div class="w-full max-w-lg px-gutter-md">
+                <svg viewBox="0 0 600 44" class="w-full h-10 overflow-visible" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="screenCurveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#592DA2"></stop>
+                      <stop offset="50%" stop-color="#E11D48"></stop>
+                      <stop offset="100%" stop-color="#592DA2"></stop>
+                    </linearGradient>
+                    <linearGradient id="screenGlowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#592DA2" stop-opacity="0.35"></stop>
+                      <stop offset="100%" stop-color="#1C1A24" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 16 32 Q 300 4 584 32 L 560 44 Q 300 20 40 44 Z" fill="url(#screenGlowGrad)"></path>
+                  <path d="M 16 32 Q 300 4 584 32" fill="none" stroke="url(#screenCurveGrad)" stroke-width="5" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <span class="font-label text-label-sm uppercase tracking-widest text-secondary" data-design-text-token="label-sm">
+                Curved Cinema Screen — Eyes Front, Phones Off
+              </span>
+            </div>
+
+            <!-- 6. Interactive Seat Grid (Rows A to E) -->
+            <div class="pb-gutter-xs">
+              <div id="seat-grid" class="w-full max-w-xl mx-auto flex flex-col gap-gutter-sm" role="grid" aria-label="Cinema seats rows A to E">
+                <!-- Rows A-E rendered by JS -->
+              </div>
+            </div>
+
+            <p id="seat-feedback" class="text-center font-body text-body-sm text-on-surface-variant min-h-[20px]" data-design-text-token="body-sm">
+              Row E has extra legroom and zero escape from tall people in Row D.
+            </p>
+          </section>
+
+        </div>
+
+        <!-- Right Column: 8. Booking Summary & 9. Confirm Booking Button -->
+        <aside id="booking-summary" class="lg:col-span-4 lg:sticky lg:top-24">
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Booking Summary</h2>
+                <p id="summary-movie-meta" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                  Velvet Alibi • 20:15 IMAX
+                </p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-xs bg-secondary-container text-on-secondary-container font-label text-label-sm tabular-nums whitespace-nowrap shrink-0" data-design-text-token="label-sm">
+                ₹200 / seat
+              </span>
+            </header>
+
+            <!-- Selected Seat Chips -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-outline tracking-wider" data-design-text-token="label-sm">Selected Seats</span>
+                <button id="clear-seats-btn" type="button" class="hidden cursor-pointer font-label text-label-sm text-primary hover:underline rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-sm">
+                  Clear all
+                </button>
+              </div>
+              <div id="summary-seats-list" class="flex flex-wrap items-center gap-gutter-xs min-h-[32px]">
+                <!-- Seat chips rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+                <span id="summary-ticket-label" data-design-text-token="body-md">Tickets (0 × ₹200)</span>
+                <span id="summary-ticket-subtotal" class="tabular-nums text-on-surface" data-design-text-token="body-md">₹0</span>
+              </div>
+              <div class="flex items-center justify-between font-body text-body-sm text-on-surface-variant">
+                <span data-design-text-token="body-sm">Manager Glare Surcharge</span>
+                <span class="tabular-nums text-tertiary" data-design-text-token="body-sm">₹0 (Waived)</span>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+                <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Total</span>
+                <span id="summary-total" class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹0</span>
+              </div>
+            </div>
+
+            <div id="summary-warning" class="hidden rounded-sm bg-error-container/50 border border-error p-gutter-sm">
+              <p class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">
+                Picking at least one seat is generally required before sitting in it.
+              </p>
+            </div>
+
+            <!-- 9. Confirm Booking Button -->
+            <footer class="pt-gutter-xs flex flex-col gap-gutter-sm">
+              <!-- COMPONENT: button-with-icon -->
+              <button id="confirm-booking-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full cursor-pointer inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg shadow-[0_0_26px_rgba(225,29,72,0.6)] hover:shadow-[0_0_36px_rgba(225,29,72,0.85)] hover:brightness-110 active:scale-[0.98] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+                <span data-design-text-token="label-lg">Confirm Booking</span>
+              </button>
+              <p class="text-center font-body text-body-sm text-outline" data-design-text-token="body-sm">
+                Warning: Clicking initiates mandatory emotional interrogation.
+              </p>
+            </footer>
+          </article>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- First-Seat Ragebait: Cinema Security Inspection Dialog -->
+    <dialog id="security-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="security-title" aria-describedby="security-desc" class="rounded-lg bg-surface-container border border-secondary text-on-surface p-0 max-w-md w-[92vw] shadow-[0_0_40px_rgba(89,45,162,0.45)] backdrop:bg-surface-dim/85">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">
+              Mandatory First-Seat Protocol
+            </span>
+            <h2 id="security-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              Cinema security inspection
+            </h2>
+          </div>
+          <button id="security-close-btn" type="button" aria-label="Close security inspection" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <p id="security-desc" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Scanning your chosen seat for contraband nachos, sticky armrests, and suspiciously tall people in the row ahead.
+        </p>
+
+        <footer class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button id="security-cancel-btn" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Never Mind</span>
+          </button>
+          <button id="approve-seat-btn" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg shadow-[0_0_20px_rgba(225,29,72,0.5)] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Approve seat</span>
+          </button>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- 10. Confirm Booking: Cinema Manager Confirmation Dialog -->
+    <dialog id="rage-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="dialog-title" aria-describedby="dialog-desc" class="rounded-lg bg-surface-container border border-primary-container text-on-surface p-0 max-w-md w-[92vw] shadow-[0_0_48px_rgba(225,29,72,0.35)] backdrop:bg-surface-dim/85">
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Header -->
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="dialog-step-kicker" class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">
+              Manager Approval Required
+            </span>
+            <h2 id="dialog-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              The cinema manager needs confirmation.
+            </h2>
+          </div>
+          <button id="dialog-close-btn" type="button" aria-label="Close dialog" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Body -->
+        <div id="dialog-body" class="flex flex-col gap-gutter-md">
+          <p id="dialog-desc" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            He is squinting at your order right now. Confirm you won&#39;t smuggle in noisy crinkly snacks.
+          </p>
+        </div>
+
+        <!-- Footer Actions -->
+        <footer id="dialog-footer" class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button id="dialog-cancel-btn" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Reconsider</span>
+          </button>
+          <a id="dialog-complete-link" href="../booking-success/BookingSuccess.html" class="px-gutter-md py-gutter-sm rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg shadow-[0_0_20px_rgba(225,29,72,0.5)] hover:brightness-110 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label-lg">Yes, book my ticket</span>
+          </a>
+        </footer>
+      </div>
+    </dialog>
+
+  </div>
+
+  <script data-stitch-original-script="565f5cf5c98e8585===../../images/poster_velvet_alibi.jpg|||3f82ad7c5cb6b649===../../images/poster_midnight_espresso.jpg|||d992f886b58c8e7f===../../images/poster_neon_requiem.jpg|||cf6e1f0b91c74e96===../../images/poster_last_matinee.jpg">
+    (function () {
+      const TICKET_PRICE = 200;
+
+      const MOVIES = [
+        {
+          id: "velvet-alibi",
+          title: "Velvet Alibi",
+          duration: "2h 14m",
+          genre: "Neo-Noir Thriller",
+          rating: "R-18",
+          format: "4K Laser • Dolby Atmos",
+          poster: "https://lh3.googleusercontent.com/aida/ALJJyrD5GM0XQxHpRFwtNZvUeFbpQjRQSIPvi9PvLpytaovIV27_7vo-Ckzu2chgrsBsCpOynx8qh_fCWlRH9XMhNiWo9Ts5SVlVZ-BHESsIfgEg8FDxjvybxws1aenOiAD8AZO8gvDebWliXspdwI8CeI5aqt6yvTfquRsikdr_-bCeSbN-IJ8YEU1ZTxM3DiJHy-_SRASP7ieCHvm6k-rwoQKsLKasSZzWE7kMh_tM0LZEJ8wAB0ov1g8t4eCxKvhh",
+          synopsis: "A chain-smoking detective spends 134 minutes staring at rain-slicked pavement while whispering metaphors nobody asked for.",
+          snark: 'Critic note: "45 minutes of pure silence. Ideal for people who forgot to charge their phone."',
+          showtimes: ["18:30", "20:15 IMAX", "22:45 Midnight", "00:30 Regret"],
+          bookedByTime: {
+            "18:30": ["A3", "A4", "B5", "C1", "D6"],
+            "20:15 IMAX": ["A2", "B4", "B5", "C2", "C7", "D3", "E8"],
+            "22:45 Midnight": ["A1", "A8", "C3", "C4", "D4", "D5"],
+            "00:30 Regret": ["B2", "D7", "E1"]
+          }
+        },
+        {
+          id: "midnight-espresso",
+          title: "Midnight Espresso",
+          duration: "2h 48m",
+          genre: "Pretentious Arthouse",
+          rating: "NR",
+          format: "35mm Print • Mono",
+          poster: "https://lh3.googleusercontent.com/aida/ALJJyrD5NpOxl3EKyVfYeM335KAD-bsm6JR-8Y93s4dq_2i-8a_NR_I2XZQlxtJiPbYK0Svd8dio7NvYGLxh4NGwI8CtA8wz7lFWovDxqJpq5rAGqx8Y-qcCPJ5SKiHD4G4chUSq1ZvqxRbL9vPNsApkryxTHO81r2Uwh4pqkO6k51KHc1UywoCEaH_WxF4_AMjmahq9_QRvvq1zEX_VDQmOSocplz00OyWIldAoTUQkvlYiKlQ3f1nlOwevxiT7Yp194LRqDQ",
+          synopsis: "Three filmmakers argue over a single lukewarm espresso in an empty Parisian theater until everyone leaves.",
+          snark: 'Critic note: "Won 14 festival awards; zero audiences stayed past the intermission."',
+          showtimes: ["19:00", "21:30 35mm", "23:55"],
+          bookedByTime: {
+            "19:00": ["B3", "B4", "C5", "D2"],
+            "21:30 35mm": ["A4", "A5", "C4", "C5", "E4", "E5"],
+            "23:55": ["A1", "B7", "D8"]
+          }
+        },
+        {
+          id: "neon-requiem",
+          title: "Neon Requiem",
+          duration: "1h 58m",
+          genre: "Cyber-Noir Action",
+          rating: "R-18",
+          format: "IMAX • Bass Boosted",
+          poster: "https://lh3.googleusercontent.com/aida/ALJJyrCHIJCE-3e-GUkY9ZhJLIsvmkeRAzdqd8O-tsFL0eaMnyz1YeEfRf-YX23aDD_es4OaOprmrN2PpjKkny8petEAWxP8JENU6e0Dgsa0e2NjbR2EQmuyxuQl4oGQ-HaIL9rIZBAoR-laobFzJR65bPkD8udnqc_ZjydvbC1j19l5BKLhdVmQjumHtbHBxx3vpLiCEUUZ_kathIbfSmziCrmaR-WJrwxTvcMyAtdIvGBaIToXjqRJU1KQKh_B-bT0",
+          synopsis: "A rogue courier outruns neon-drenched corporate assassins while a synth bassline vibrates your fillings loose.",
+          snark: 'Critic note: "Dialogue is 12% plot, 88% brooding on wet rooftops."',
+          showtimes: ["18:00", "20:45 IMAX", "23:15"],
+          bookedByTime: {
+            "18:00": ["A6", "B1", "C6", "D4", "D5"],
+            "20:45 IMAX": ["B3", "B4", "B5", "B6", "C3", "C6", "D2", "D7"],
+            "23:15": ["A2", "C1", "E3", "E4"]
+          }
+        },
+        {
+          id: "last-matinee",
+          title: "The Last Matinee",
+          duration: "2h 05m",
+          genre: "Psychological Horror",
+          rating: "R-18",
+          format: "Dolby Atmos",
+          poster: "https://lh3.googleusercontent.com/aida/ALJJyrCyNNcKaFhaTZX5-1seGR6Afyw44bq6n7uWhUpRgVmnPdB4lutVPH7r_GnmHhqzBrcKdwxhEhgHgRHLF3T8rY5-HGsbnkBEd4p5N9eR0d_Zu_U2rhqtSXmw9gHXT85NGlO_gB5nH7_emBfK4nfyI1WWFW1wqKVtOdoje_t6i6Uus1f-z0uOr4h_li_12Rpr2wLNcCrup01GtYmXcOWiQxsa2s8oCc6d8rcVvJpfQbPorMnWo8DTEW6P5dkUbgh2",
+          synopsis: "The projector refuses to stop rolling, and the velvet seats begin judging the audience for sneaking in outside snacks.",
+          snark: 'Critic note: "Do not sit in Row E if you value your ankles."',
+          showtimes: ["19:30", "22:00", "01:00"],
+          bookedByTime: {
+            "19:30": ["A1", "A2", "C5", "D6"],
+            "22:00": ["B2", "B7", "C4", "D3", "D4", "E6"],
+            "01:00": ["E1", "E2", "E7", "E8"]
+          }
+        }
+      ];
+
+      const ROWS = ["A", "B", "C", "D", "E"];
+      const COLS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+      let state = {
+        movieIndex: 0,
+        showtime: MOVIES[0].showtimes[1],
+        selectedSeats: [],
+        securityInspected: false,
+        pendingSeat: null
+      };
+
+      const els = {
+        movieGrid: document.getElementById("movie-grid"),
+        detailPoster: document.getElementById("detail-poster"),
+        detailRating: document.getElementById("detail-rating"),
+        detailGenre: document.getElementById("detail-genre"),
+        detailDuration: document.getElementById("detail-duration"),
+        detailFormat: document.getElementById("detail-format"),
+        detailTitle: document.getElementById("selected-movie-title"),
+        detailSynopsis: document.getElementById("detail-synopsis"),
+        detailSnark: document.getElementById("detail-snark"),
+        showtimeList: document.getElementById("showtime-list"),
+        seatGrid: document.getElementById("seat-grid"),
+        seatFeedback: document.getElementById("seat-feedback"),
+        headerSeatCount: document.getElementById("header-seat-count"),
+        summaryMovieMeta: document.getElementById("summary-movie-meta"),
+        summarySeatsList: document.getElementById("summary-seats-list"),
+        summaryTicketLabel: document.getElementById("summary-ticket-label"),
+        summaryTicketSubtotal: document.getElementById("summary-ticket-subtotal"),
+        summaryTotal: document.getElementById("summary-total"),
+        summaryWarning: document.getElementById("summary-warning"),
+        clearSeatsBtn: document.getElementById("clear-seats-btn"),
+        confirmBtn: document.getElementById("confirm-booking-btn"),
+        securityDialog: document.getElementById("security-dialog"),
+        securityDesc: document.getElementById("security-desc"),
+        securityCloseBtn: document.getElementById("security-close-btn"),
+        securityCancelBtn: document.getElementById("security-cancel-btn"),
+        approveSeatBtn: document.getElementById("approve-seat-btn"),
+        dialog: document.getElementById("rage-dialog"),
+        dialogStepKicker: document.getElementById("dialog-step-kicker"),
+        dialogTitle: document.getElementById("dialog-title"),
+        dialogDesc: document.getElementById("dialog-desc"),
+        dialogCloseBtn: document.getElementById("dialog-close-btn"),
+        dialogCancelBtn: document.getElementById("dialog-cancel-btn"),
+        dialogCompleteLink: document.getElementById("dialog-complete-link")
+      };
+
+      function loadBookedSeatsMap() {
+        try {
+          const raw = localStorage.getItem("cinerage_booked_seats");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") return parsed;
+          }
+        } catch (e) {}
+        return {};
+      }
+
+      function saveBookedSeatsMap(map) {
+        try {
+          localStorage.setItem("cinerage_booked_seats", JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function currentMovie() {
+        return MOVIES[state.movieIndex];
+      }
+
+      function bookingKey(movieId, showtime) {
+        return `${movieId}::${showtime}`;
+      }
+
+      function currentBookedSeats() {
+        const movie = currentMovie();
+        const defaults = movie.bookedByTime[state.showtime] || [];
+        const storedMap = loadBookedSeatsMap();
+        const persisted = storedMap[bookingKey(movie.id, state.showtime)] || [];
+        return Array.from(new Set([...defaults, ...persisted]));
+      }
+
+      function calculateTotals() {
+        const count = state.selectedSeats.length;
+        const total = count * TICKET_PRICE;
+        return { count, total };
+      }
+
+      function seatFeedbackMessage(seatId) {
+        const rowLetter = seatId[0];
+        if (rowLetter === "A") {
+          return `Selected ${seatId}. Enjoy straining your neck in Row A.`;
+        }
+        if (rowLetter === "E") {
+          return `Selected ${seatId}. Back row: maximum legroom, minimum screen size.`;
+        }
+        return `Selected ${seatId}. Optimal sightline for judging everyone else's snacks.`;
+      }
+
+      function selectSeat(seatId) {
+        if (!state.selectedSeats.includes(seatId)) {
+          state.selectedSeats = [...state.selectedSeats, seatId].sort();
+          els.seatFeedback.textContent = seatFeedbackMessage(seatId);
+        }
+        els.summaryWarning.classList.add("hidden");
+        renderSeatGrid();
+        renderSummary();
+      }
+
+      function renderMovies() {
+        els.movieGrid.innerHTML = MOVIES.map((movie, idx) => {
+          const isSelected = idx === state.movieIndex;
+          const borderClass = isSelected
+            ? "border-primary-container shadow-[0_0_22px_rgba(225,29,72,0.3)] bg-surface-container-high"
+            : "border-outline-variant bg-surface-container hover:border-secondary hover:bg-surface-container-high";
+
+          return `
+            <button
+              type="button"
+              data-movie-idx="${idx}"
+              data-component-id="card-interactive-2"
+              data-component-type="card"
+              data-component-variant="interactive"
+              aria-pressed="${isSelected}"
+              class="cursor-pointer text-left h-full rounded-md border p-gutter-sm flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${borderClass}"
+            >
+              <div class="w-full aspect-[2/3] rounded-sm overflow-hidden bg-surface-container-lowest relative">
+                <img src="${movie.poster}" alt="${movie.title} poster" class="w-full h-full object-cover">
+                <span class="absolute bottom-gutter-xs right-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-surface-container-lowest/95 border border-outline-variant font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">
+                  ${movie.duration}
+                </span>
+              </div>
+              <div class="px-gutter-xs pb-gutter-xs flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">${movie.title}</h3>
+                <p class="font-body text-body-sm ${isSelected ? "text-primary" : "text-on-surface-variant"}" data-design-text-token="body-sm">
+                  ${isSelected ? "Selected • " + movie.genre : movie.genre}
+                </p>
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        els.movieGrid.querySelectorAll("button[data-movie-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-movie-idx"));
+            state.movieIndex = idx;
+            state.showtime = MOVIES[idx].showtimes[0];
+            state.selectedSeats = [];
+            els.summaryWarning.classList.add("hidden");
+            els.seatFeedback.textContent = `Switched to ${MOVIES[idx].title}. Pick your seats carefully.`;
+            renderAll();
+          });
+        });
+      }
+
+      function renderDetailsAndShowtimes() {
+        const movie = currentMovie();
+        els.detailPoster.src = movie.poster;
+        els.detailPoster.alt = `${movie.title} poster`;
+        els.detailRating.textContent = movie.rating;
+        els.detailGenre.textContent = movie.genre;
+        els.detailDuration.textContent = movie.duration;
+        els.detailFormat.textContent = movie.format;
+        els.detailTitle.textContent = movie.title;
+        els.detailSynopsis.textContent = movie.synopsis;
+        els.detailSnark.textContent = movie.snark;
+
+        els.showtimeList.innerHTML = movie.showtimes.map((time) => {
+          const active = time === state.showtime;
+          const cls = active
+            ? "bg-primary-container text-on-primary-container border-primary shadow-[0_0_16px_rgba(225,29,72,0.5)]"
+            : "bg-surface-container-high text-on-surface border-outline-variant hover:border-secondary hover:bg-secondary-container hover:text-on-secondary-container";
+          return `
+            <button
+              type="button"
+              data-showtime="${time}"
+              data-component-id="${active ? "chip-action-selected" : "chip-action"}"
+              data-component-type="chip"
+              data-component-variant="filter"
+              aria-pressed="${active}"
+              class="cursor-pointer inline-flex items-center px-gutter-md py-gutter-sm rounded-sm border font-label text-label-lg tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${cls}"
+            >
+              <span data-design-text-token="label-lg">${time}</span>
+            </button>
+          `;
+        }).join("");
+
+        els.showtimeList.querySelectorAll("button[data-showtime]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.showtime = btn.getAttribute("data-showtime");
+            const booked = currentBookedSeats();
+            state.selectedSeats = state.selectedSeats.filter((s) => !booked.includes(s));
+            els.seatFeedback.textContent = `Showtime set to ${state.showtime}.`;
+            renderAll();
+          });
+        });
+      }
+
+      function renderSeatGrid() {
+        const booked = currentBookedSeats();
+        els.seatGrid.innerHTML = ROWS.map((row) => {
+          const leftSeats = COLS.slice(0, 4).map((col) => renderSeatBtn(`${row}${col}`, booked)).join("");
+          const rightSeats = COLS.slice(4, 8).map((col) => renderSeatBtn(`${row}${col}`, booked)).join("");
+          return `
+            <div class="grid grid-cols-[14px_1fr_8px_1fr_14px] sm:grid-cols-[24px_1fr_24px_1fr_24px] items-center gap-gutter-xs sm:gap-gutter-sm" role="row">
+              <span class="font-label text-label-sm text-outline text-center" data-design-text-token="label-sm">${row}</span>
+              <div class="grid grid-cols-4 gap-gutter-xs">${leftSeats}</div>
+              <div class="text-center font-label text-label-sm text-outline/40" aria-hidden="true">•</div>
+              <div class="grid grid-cols-4 gap-gutter-xs">${rightSeats}</div>
+              <span class="font-label text-label-sm text-outline text-center" data-design-text-token="label-sm">${row}</span>
+            </div>
+          `;
+        }).join("");
+
+        els.seatGrid.querySelectorAll("button[data-seat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const seatId = btn.getAttribute("data-seat");
+            if (state.selectedSeats.includes(seatId)) {
+              state.selectedSeats = state.selectedSeats.filter((s) => s !== seatId);
+              els.seatFeedback.textContent = `Released ${seatId}. Someone taller will probably take it.`;
+              els.summaryWarning.classList.add("hidden");
+              renderSeatGrid();
+              renderSummary();
+              return;
+            }
+
+            if (!state.securityInspected) {
+              state.pendingSeat = seatId;
+              els.securityDesc.textContent = `Scanning seat ${seatId} for contraband nachos, sticky armrests, and suspiciously tall people in the row ahead.`;
+              els.securityDialog.showModal();
+              return;
+            }
+
+            selectSeat(seatId);
+          });
+        });
+      }
+
+      function renderSeatBtn(seatId, booked) {
+        const isBooked = booked.includes(seatId);
+        const isSelected = state.selectedSeats.includes(seatId);
+
+        if (isBooked) {
+          return `
+            <button
+              type="button"
+              disabled
+              aria-label="Seat ${seatId} booked"
+              class="h-10 rounded-t-sm rounded-b-xs bg-surface-container-highest border border-outline-variant/60 text-outline opacity-60 cursor-not-allowed flex items-center justify-center font-label text-label-sm"
+            >
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
+          `;
+        }
+
+        const cls = isSelected
+          ? "bg-secondary-container border-secondary text-on-secondary-container shadow-[0_0_16px_rgba(211,187,255,0.55)]"
+          : "bg-tertiary-container/40 border-tertiary text-on-tertiary-container hover:bg-tertiary-container/70";
+
+        return `
+          <button
+            type="button"
+            data-seat="${seatId}"
+            aria-label="Seat ${seatId}"
+            aria-pressed="${isSelected}"
+            class="h-10 cursor-pointer select-none rounded-t-sm rounded-b-xs border font-label text-label-sm tabular-nums transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${cls}"
+          >
+            ${seatId}
+          </button>
+        `;
+      }
+
+      function renderSummary() {
+        const movie = currentMovie();
+        const { count, total } = calculateTotals();
+
+        els.headerSeatCount.textContent = `${count} ${count === 1 ? "Seat" : "Seats"}`;
+        els.summaryMovieMeta.textContent = `${movie.title} • ${state.showtime}`;
+        els.summaryTicketLabel.textContent = `Tickets (${count} × ₹${TICKET_PRICE})`;
+        els.summaryTicketSubtotal.textContent = `₹${total}`;
+        els.summaryTotal.textContent = `₹${total}`;
+        els.clearSeatsBtn.classList.toggle("hidden", count === 0);
+
+        if (count === 0) {
+          els.summarySeatsList.innerHTML = `<span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">No seats selected yet.</span>`;
+        } else {
+          els.summarySeatsList.innerHTML = state.selectedSeats.map((seatId) => `
+            <span
+              data-component-id="chip-input"
+              data-component-type="chip"
+              data-component-variant="input"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-secondary-container text-on-secondary-container border border-outline-variant font-label text-label-sm tabular-nums"
+            >
+              <span data-design-text-token="label-sm">${seatId}</span>
+              <button type="button" data-remove-seat="${seatId}" aria-label="Remove seat ${seatId}" class="cursor-pointer inline-flex items-center justify-center rounded-xs hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+              </button>
+            </span>
+          `).join("");
+
+          els.summarySeatsList.querySelectorAll("button[data-remove-seat]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const id = btn.getAttribute("data-remove-seat");
+              state.selectedSeats = state.selectedSeats.filter((s) => s !== id);
+              els.seatFeedback.textContent = `Released ${id}. Someone taller will probably take it.`;
+              renderSeatGrid();
+              renderSummary();
+            });
+          });
+        }
+      }
+
+      els.clearSeatsBtn.addEventListener("click", () => {
+        state.selectedSeats = [];
+        els.summaryWarning.classList.add("hidden");
+        els.seatFeedback.textContent = "All selected seats released. Fresh slate.";
+        renderSeatGrid();
+        renderSummary();
+      });
+
+      function closeSecurityDialog() {
+        state.pendingSeat = null;
+        els.securityDialog.close();
+      }
+
+      els.securityCloseBtn.addEventListener("click", closeSecurityDialog);
+      els.securityCancelBtn.addEventListener("click", closeSecurityDialog);
+      els.securityDialog.addEventListener("click", (e) => {
+        if (e.target === els.securityDialog) closeSecurityDialog();
+      });
+      els.dialog.addEventListener("click", (e) => {
+        if (e.target === els.dialog) els.dialog.close();
+      });
+      els.approveSeatBtn.addEventListener("click", () => {
+        const seatId = state.pendingSeat;
+        state.securityInspected = true;
+        state.pendingSeat = null;
+        els.securityDialog.close();
+        if (seatId) {
+          selectSeat(seatId);
+        }
+      });
+
+      els.confirmBtn.addEventListener("click", () => {
+        if (state.selectedSeats.length === 0) {
+          els.summaryWarning.classList.remove("hidden");
+          els.seatFeedback.textContent = "Pick at least one green seat above to continue booking.";
+          const seatMap = document.getElementById("seat-map");
+          if (seatMap) seatMap.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        const movie = currentMovie();
+        const { total } = calculateTotals();
+        els.dialogStepKicker.textContent = "Manager Approval Required";
+        els.dialogTitle.textContent = "The cinema manager needs confirmation.";
+        els.dialogDesc.textContent = `He is staring at your ₹${total} order for ${movie.title} (${state.showtime}) — seats ${state.selectedSeats.join(", ")}. Confirm you won't smuggle in noisy crinkly snacks.`;
+        els.dialog.showModal();
+      });
+
+      els.dialogCloseBtn.addEventListener("click", () => els.dialog.close());
+      els.dialogCancelBtn.addEventListener("click", () => els.dialog.close());
+
+      els.dialogCompleteLink.addEventListener("click", () => {
+        const movie = currentMovie();
+        const { total } = calculateTotals();
+        const bookingId = `CR-${Math.floor(1000 + Math.random() * 9000)}`;
+        const payload = {
+          movieId: movie.id,
+          movieTitle: movie.title,
+          poster: movie.poster,
+          genre: movie.genre,
+          duration: movie.duration,
+          showtime: state.showtime,
+          seats: [...state.selectedSeats],
+          total: String(total),
+          bookingId: bookingId
+        };
+
+        try {
+          localStorage.setItem("cinerage_booking", JSON.stringify(payload));
+          const map = loadBookedSeatsMap();
+          const key = bookingKey(movie.id, state.showtime);
+          const existing = Array.isArray(map[key]) ? map[key] : [];
+          map[key] = Array.from(new Set([...existing, ...state.selectedSeats]));
+          saveBookedSeatsMap(map);
+        } catch (e) {}
+      });
+
+      function renderAll() {
+        renderMovies();
+        renderDetailsAndShowtimes();
+        renderSeatGrid();
+        renderSummary();
+      }
+
+      window.addEventListener("pageshow", () => {
+        const booked = currentBookedSeats();
+        state.selectedSeats = state.selectedSeats.filter((s) => !booked.includes(s));
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
